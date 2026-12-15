@@ -10,13 +10,12 @@
 | :---- | :---- | :---- | :---- | :---- |
 | Student A | Vindhya Rani SIRIPROLU | [vindhya-rani.siriprolu@epita.fr](mailto:vindhya-rani.siriprolu@epita.fr) | svindhyar | Cycle 1 tests, cycle 3 logic and cycle 3 tests |
 | Student B | Pranathi reddy NALLA | [pranathi-reddy.nalla@epita.fr](mailto:pranathi-reddy.nalla@epita.fr) | pranathireddynalla-hub | Cycle 2 tests, cycle 1 logic and cycle 2 logic |
-| Student C | none | none | none |  |
 
 Group DSA GROUP 2 (from the template, unconfirmed)
 
 - **GitHub repository** https\://github.com/svindhyar/campuspay
 
-The roles below describe the lab assignments. The local commits use one Git identity and do not document participation by three teammates.
+Two contributors uploaded the project to GitHub. The links below show when the completed files were uploaded. In cycles 1 and 3, the implementation was uploaded before the completed tests. The shared history does not establish a separate failing and passing commit for each cycle.
 
 ---
 
@@ -71,16 +70,16 @@ def test_calculate_discount_valid(amount_cents, profile, expected_discount):
     assert calculate_discount(amount_cents, profile) == expected_discount
 ```
 
-### 3\. Git TDD Evidence
+### 3. Git history
 
-- **Commit SHA for Failing Tests (RED):** `8280c73` — *Commit message: `test(cycle1): add tests for wallet validation and parametrized discounts`*  
-- **Commit SHA for Passing Logic (GREEN):** `cdbf075` — *Commit message: `feat(cycle1): implement wallet validation and discount logic`*
+- **Wallet implementation** [`b69a514`](https://github.com/svindhyar/campuspay/commit/b69a51472cf0592a72bb4f4b7bfce7dcd759d1d0) — `Add files via upload`
+- **Wallet tests** [`de09e46`](https://github.com/svindhyar/campuspay/commit/de09e463b5b116e0dc4be895fe5c0a30ebdc7f7a) — `Add files via upload`
 
 ---
 
 ## Part 3: TDD Cycle 2 — In-Memory Store & Atomic Transfers
 
-**Tests Lead (RED):** Student B **Logic Implementer (GREEN):** Student C
+**Tests Lead (RED):** Student B **Logic Implementer (GREEN):** Student B
 
 ### 1\. Inventory of Tests Designed for Cycle 2
 
@@ -110,16 +109,17 @@ def test_transfer_insufficient_funds_leaves_balances_untouched(funded_repo):
     assert funded_repo.get_wallet("alice.epita").balance_cents == 5000
 ```
 
-### 3\. Git TDD Evidence
+### 3. Git history
 
-- **Commit SHA for Failing Tests (RED):** `ac70a2f` — *Commit message: `test(cycle2): add repo fixtures and atomic transfer tests`*  
-- **Commit SHA for Passing Logic (GREEN):** `f0ccebd` — *Commit message: `feat(cycle2): implement WalletRepository in-memory store and transfer`*
+- **Repository, fixtures and transfer tests** [`8ba0b8d`](https://github.com/svindhyar/campuspay/commit/8ba0b8deabc7ebddb65b1ac67ca5144bb170bf55) — `source files`
+
+The implementation and tests were uploaded in the same commit.
 
 ---
 
 ## Part 4: TDD Cycle 3 — External Isolation & Mocking with `monkeypatch`
 
-**Tests Lead (RED):** Student C **Logic Implementer (GREEN):** Student A
+**Tests Lead (RED):** Student A **Logic Implementer (GREEN):** Student A
 
 ### 1\. Inventory of Tests Designed for Cycle 3
 
@@ -138,10 +138,10 @@ def test_transfer_insufficient_funds_leaves_balances_untouched(funded_repo):
 
 > **Answer:** The service tests remove requests.sessions.Session.request for each test, so an accidental real Requests call fails locally. monkeypatch.setattr replaces requests.post with a Python function that records the arguments and returns a fake response.
 
-### 3\. Git TDD Evidence
+### 3. Git history
 
-- **Commit SHA for Failing Tests (RED):** `63f3e52` — *Commit message: `test(cycle3): add mocked notification and payment integration tests`*  
-- **Commit SHA for Passing Logic (GREEN):** `81cd775` — *Commit message: `feat(cycle3): implement resilient PaymentService`*
+- **Payment service implementation** [`b69a514`](https://github.com/svindhyar/campuspay/commit/b69a51472cf0592a72bb4f4b7bfce7dcd759d1d0) — `Add files via upload`
+- **Notification and payment tests** [`de09e46`](https://github.com/svindhyar/campuspay/commit/de09e463b5b116e0dc4be895fe5c0a30ebdc7f7a) — `Add files via upload`
 
 ---
 
