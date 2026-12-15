@@ -19,7 +19,7 @@ class Wallet:
 
 
 def calculate_discount(amount_cents: int, profile: str) -> int:
-    """Return the savings in cents."""
+    
     if amount_cents < 0:
         raise ValueError("Amount cannot be negative")
     if profile not in VALID_PROFILES:

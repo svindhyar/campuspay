@@ -32,7 +32,7 @@ class WalletRepository:
         if from_id == to_id:
             raise ValueError("Choose a different recipient")
 
-        # Check both accounts before changing either balance.
+        # Check both accounts 
         sender = self.get_wallet(from_id)
         recipient = self.get_wallet(to_id)
         if sender.balance_cents < amount_cents:

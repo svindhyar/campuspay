@@ -1,4 +1,3 @@
-"""Payment orchestration and external notification service layer."""
 
 import os
 import requests

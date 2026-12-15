@@ -13,7 +13,7 @@ from campuspay import (
 
 @pytest.fixture(autouse=True)
 def block_network(monkeypatch):
-    # A forgotten mock should fail the test before requests can send anything.
+    
     monkeypatch.delattr(requests.sessions.Session, "request")
 
 

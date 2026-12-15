@@ -1,4 +1,3 @@
-"""CampusPay custom domain exceptions."""
 
 
 class CampusPayError(Exception):
